@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>하루 5분 두뇌 운동</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFFFF;
+      --surface-warm: #F2EAE0;
+      --ink: #1D2522;
+      --muted: #53615A;
+      --line: #DFD5C5;
+      --green: #1F5B43;
+      --green-dark: #164432;
+      --green-soft: #E5F1EB;
+      --coral: #C24E2D;
+      --coral-soft: #FCECE6;
+      --blue: #23508A;
+      --blue-soft: #E8F0FB;
+      --amber: #A66500;
+      --amber-soft: #FEF4DE;
+      --radius: 22px;
+      --shadow: 0 8px 24px rgba(31, 45, 38, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    body {
+      padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: clamp(28px, 6vw, 36px);
+      font-weight: 400;
+      color: var(--green-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    button.icon-pill {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    button.icon-pill:active {
+      transform: scale(0.96);
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      margin-top: 2px;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 26px;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .game-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .game-card:active {
+      transform: scale(0.97);
+    }
+
+    .game-card.color-game { border-color: #E7C2B6; }
+    .game-card.memory-game { border-color: #BCD6C7; }
+    .game-card.math-game { border-color: #BFD0E9; }
+    .game-card.proverb-game { border-color: #E6D2A8; }
+
+    .game-card .emoji {
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .game-card h2 {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .game-card p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .game-card .meta-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge.done {
+      background: var(--amber-soft);
+      color: #7D4A00;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 24px;
+      margin: 0;
+      color: var(--green-dark);
+    }
+
+    .progress-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .prompt-stage {
+      background: var(--bg);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .prompt-guide {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stroop-word {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: clamp(54px, 14vw, 76px);
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
+    .math-question {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .math-question .pay {
+      color: var(--blue);
+    }
+
+    .feedback {
+      min-height: 36px;
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .feedback.good { color: var(--green); }
+    .feedback.bad { color: var(--coral); }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    button.choice-btn {
+      min-height: 68px;
+      padding: 14px 12px;
+      border-radius: 18px;
+      border: 3px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.choice-btn:active {
+      transform: scale(0.96);
+    }
+
+    button.choice-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    button.choice-btn.wrong {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: #8F2F14;
+    }
+
+    button.choice-btn:disabled {
+      opacity: 0.92;
+      cursor: default;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button.mem-card {
+      aspect-ratio: 1 / 1;
+      min-height: 68px;
+      border-radius: 16px;
+      border: 3px solid #A8C4B4;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: clamp(30px, 8vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      font-family: "Jua", "Pretendard", sans-serif;
+    }
+
+    button.mem-card:active {
+      transform: scale(0.94);
+    }
+
+    button.mem-card.face-up {
+      background: var(--surface);
+      border-color: var(--green);
+      color: var(--ink);
+    }
+
+    button.mem-card.matched {
+      background: var(--green-soft);
+      border-color: var(--green);
+      opacity: 0.92;
+      cursor: default;
+    }
+
+    .mem-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 18px 8px 6px;
+    }
+
+    .result-emoji {
+      font-size: 62px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .result-score {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 46px;
+      color: var(--green-dark);
+      margin: 4px 0 8px;
+      line-height: 1.1;
+    }
+
+    .result-msg {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 18px;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button.primary-btn, button.secondary-btn {
+      min-height: 58px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 12px 16px;
+      transition: transform 0.08s ease;
+    }
+
+    button.primary-btn {
+      background: var(--green);
+      color: #FFFFFF;
+      border: 2px solid var(--green);
+    }
+
+    button.secondary-btn {
+      background: var(--surface);
+      color: var(--green-dark);
+      border: 2px solid var(--green);
+    }
+
+    button.primary-btn:active, button.secondary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .guide-note {
+      margin-top: 18px;
+      background: var(--surface-warm);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <h1>하루 5분 두뇌 운동</h1>
+        <p>큰 글씨로 즐기는 기억력·집중력 퀴즈</p>
+      </div>
+      <button id="soundToggle" class="icon-pill" type="button" aria-label="효과음 켜고 끄기">소리 켬</button>
+    </header>
+
+    <section id="homeScreen">
+      <div class="status-strip">
+        <div class="stat-box">
+          <div class="stat-label">연속 출석</div>
+          <div class="stat-value" id="streakVal">0일</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">오늘 완료</div>
+          <div class="stat-value" id="todayVal">0/4</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">총 도전</div>
+          <div class="stat-value" id="playsVal">0회</div>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="game-card color-game" type="button" data-start="color">
+          <div class="emoji">🎨</div>
+          <h2>색깔 맞추기</h2>
+          <p>글자 뜻이 아닌 <strong>잉크 색깔</strong>을 골라 보세요. 집중력·반응속도 연습!</p>
+          <div class="meta-row">
+            <span id="bestColorText">최고 기록 -</span>
+            <span class="badge" id="badgeColor">8문제</span>
+          </div>
+        </button>
+
+        <button class="game-card memory-game" type="button" data-start="memory">
+          <div class="emoji">🃏</div>
+          <h2>그림 짝 맞추기</h2>
+          <p>뒤집힌 카드 12장에서 <strong>같은 그림 6쌍</strong>을 기억해 찾아 보세요.</p>
+          <div class="meta-row">
+            <span id="bestMemoryText">최고 기록 -</span>
+            <span class="badge" id="badgeMemory">6쌍</span>
+          </div>
+        </button>
+
+        <button class="game-card math-game" type="button" data-start="math">
+          <div class="emoji">🛒</div>
+          <h2>장보기 계산</h2>
+          <p>마트·시장에서 낼 돈과 <strong>거스름돈</strong>을 맞춰 보세요. 일상 연산 연습!</p>
+          <div class="meta-row">
+            <span id="bestMathText">최고 기록 -</span>
+            <span class="badge" id="badgeMath">6문제</span>
+          </div>
+        </button>
+
+        <button class="game-card proverb-game" type="button" data-start="proverb">
+          <div class="emoji">💬</div>
+          <h2>속담·단어 맞추기</h2>
+          <p>익숙한 우리 속담의 <strong>빈칸 단어</strong>를 채워 보세요. 언어·연상력 연습!</p>
+          <div class="meta-row">
+            <span id="bestProverbText">최고 기록 -</span>
+            <span class="badge" id="badgeProverb">6문제</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="guide-note">
+        가볍게 즐기는 <strong>두뇌 트레이닝·여가용 게임</strong>이며, 의학적 진단·예방·치료 목적이 있는 의료기기가 아닙니다. 오늘 4가지를 모두 마치면 연속 출석일이 1일 올라가요!
+      </div>
+    </section>
+
+    <section id="colorScreen" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title">🎨 색깔 맞추기</h2>
+        <span class="progress-text" id="colorProgress">1 / 8</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="colorFill" style="width: 12.5%;"></div></div>
+      <div class="prompt-stage">
+        <p class="prompt-guide">글자 뜻 말고, <strong>보이는 색깔</strong>을 눌러 주세요!</p>
+        <div class="stroop-word" id="stroopWord">빨강</div>
+        <div class="feedback" id="colorFeedback"></div>
+      </div>
+      <div class="choice-grid" id="colorChoices"></div>
+      <div class="action-row" style="grid-template-columns: 1fr; margin-top: 16px;">
+        <button class="secondary-btn" type="button" data-home>처음 화면으로</button>
+      </div>
+    </section>
+
+    <section id="memoryScreen" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title">🃏 그림 짝 맞추기</h2>
+        <span class="progress-text" id="memPairs">0 / 6쌍</span>
+      </div>
+      <div class="mem-meta">
+        <span id="memTries">시도 0회</span>
+        <span id="memHint">카드를 두 장씩 눌러 보세요</span>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div class="action-row">
+        <button class="secondary-btn" type="button" data-home>처음 화면으로</button>
+        <button class="primary-btn" type="button" id="memResetBtn">다시 섞기</button>
+      </div>
+    </section>
+
+    <section id="mathScreen" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title">🛒 장보기 계산</h2>
+        <span class="progress-text" id="mathProgress">1 / 6</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="mathFill" style="width: 16.6%;"></div></div>
+      <div class="prompt-stage">
+        <p class="prompt-guide">거스름돈은 얼마일까요?</p>
+        <div class="math-question" id="mathQuestion"></div>
+        <div class="feedback" id="mathFeedback"></div>
+      </div>
+      <div class="choice-grid" id="mathChoices"></div>
+      <div class="action-row" style="grid-template-columns: 1fr; margin-top: 16px;">
+        <button class="secondary-btn" type="button" data-home>처음 화면으로</button>
+      </div>
+    </section>
+
+    <section id="proverbScreen" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title">💬 속담·단어 맞추기</h2>
+        <span class="progress-text" id="proverbProgress">1 / 6</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="proverbFill" style="width: 16.6%;"></div></div>
+      <div class="prompt-stage">
+        <p class="prompt-guide">빈칸에 들어갈 알맞은 말을 골라 주세요!</p>
+        <div class="math-question" id="proverbQuestion"></div>
+        <div class="feedback" id="proverbFeedback" style="font-size: 18px; word-break: keep-all;"></div>
+      </div>
+      <div class="choice-grid" id="proverbChoices"></div>
+      <div class="action-row" style="grid-template-columns: 1fr; margin-top: 16px;">
+        <button class="secondary-btn" type="button" data-home>처음 화면으로</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="panel hidden">
+      <div class="result-box">
+        <div class="result-emoji" id="resultEmoji">🌟</div>
+        <h2 class="panel-title" id="resultTitle" style="font-size: 28px;">오늘의 결과</h2>
+        <div class="result-score" id="resultScore">8 / 8점</div>
+        <p class="result-msg" id="resultMsg">정말 훌륭하세요!</p>
+        <button class="secondary-btn" type="button" id="shareBtn" style="width: 100%; margin-bottom: 10px; border-color: #D49B2A; background: #FFF8E6; color: #6E4700;">📋 카톡·지인에게 결과 공유하기</button>
+        <div id="shareBox" class="hidden" style="background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; text-align: left; font-size: 16px; line-height: 1.55; white-space: pre-line; user-select: text; -webkit-user-select: text;"></div>
+        <div id="shareNote" style="font-size: 14px; color: var(--green); font-weight: 700; min-height: 22px; margin-bottom: 4px;"></div>
+        <div class="action-row">
+          <button class="secondary-btn" type="button" data-home>메뉴로 가기</button>
+          <button class="primary-btn" type="button" id="replayBtn">한 번 더 하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const K = {
+        sound: "brain_sound_on",
+        streak: "brain_streak",
+        lastDate: "brain_last_date",
+        todayDate: "brain_today_date",
+        doneColor: "brain_done_color",
+        doneMemory: "brain_done_memory",
+        doneMath: "brain_done_math",
+        doneProverb: "brain_done_proverb",
+        bestColor: "brain_best_color",
+        bestMemory: "brain_best_memory",
+        bestMath: "brain_best_math",
+        bestProverb: "brain_best_proverb",
+        totalPlays: "brain_total_plays"
+      };
+
+      const PROVERBS = [
+        { q: "가는 말이 고와야 [  ?  ] 말이 곱다", a: "오는", opts: ["오는", "작은", "큰", "좋은"], tip: "먼저 좋게 대해야 상대도 좋게 대한다는 뜻이에요." },
+        { q: "티끌 모아 [  ?  ]", a: "태산", opts: ["태산", "강물", "바다", "하늘"], tip: "작은 것도 꾸준히 모으면 커진다는 뜻이에요." },
+        { q: "낮말은 새가 듣고 밤말은 [  ?  ]가 듣는다", a: "쥐", opts: ["쥐", "달", "개", "별"], tip: "말은 언제 어디서든 조심해야 한다는 뜻이에요." },
+        { q: "백지장도 맞들면 [  ?  ]", a: "낫다", opts: ["낫다", "크다", "무겁다", "달다"], tip: "쉬운 일도 함께하면 훨씬 수월하다는 뜻이에요." },
+        { q: "시작이 [  ?  ]이다", a: "반", opts: ["반", "끝", "길", "복"], tip: "무슨 일이든 첫걸음을 떼면 절반은 한 셈이에요." },
+        { q: "천 리 길도 한 [  ?  ]부터", a: "걸음", opts: ["걸음", "날", "번", "마디"], tip: "큰일도 작은 실천에서 시작된다는 뜻이에요." },
+        { q: "세 살 버릇 [  ?  ]까지 간다", a: "여든", opts: ["여든", "열", "서른", "백"], tip: "어릴 때 든 습관은 오래간다는 뜻이에요." },
+        { q: "소 잃고 [  ?  ] 고친다", a: "외양간", opts: ["외양간", "지붕", "대문", "담장"], tip: "일이 잘못된 뒤에야 뒤늦게 손을 쓴다는 뜻이에요." },
+        { q: "원숭이도 [  ?  ]에서 떨어진다", a: "나무", opts: ["나무", "바위", "하늘", "다리"], tip: "아무리 잘하는 사람도 실수할 수 있다는 뜻이에요." },
+        { q: "아는 길도 [  ?  ] 가라", a: "물어", opts: ["물어", "뛰어", "돌아", "혼자"], tip: "잘 아는 일도 한 번 더 확인하면 안전해요." },
+        { q: "공든 [  ?  ]이 무너지랴", a: "탑", opts: ["탑", "집", "벽", "다리"], tip: "정성을 들여 한 일은 꼭 좋은 결과로 돌아와요." },
+        { q: "웃는 얼굴에 [  ?  ] 못 뱉는다", a: "침", opts: ["침", "말", "손", "눈"], tip: "부드럽게 대하면 상대도 함부로 못 한다는 뜻이에요." }
+      ];
+
+      const COLORS = [
+        { name: "빨강", hex: "#C82D2D" },
+        { name: "파랑", hex: "#1B56B8" },
+        { name: "초록", hex: "#1B7A43" },
+        { name: "보라", hex: "#6F32A8" }
+      ];
+
+      const MEM_EMOJIS = ["🍎", "🌻", "🐟", "🍵", "🎈", "🏠"];
+
+      const ITEMS = [
+        { name: "사과", price: 3000 },
+        { name: "두부", price: 1500 },
+        { name: "우유", price: 2500 },
+        { name: "계란", price: 4000 },
+        { name: "바나나", price: 3500 },
+        { name: "빵", price: 2000 },
+        { name: "콩나물", price: 1000 },
+        { name: "귤", price: 4500 }
+      ];
+
+      let soundOn = localStorage.getItem(K.sound) !== "0";
+      let audioCtx = null;
+      let lastGame = null;
+
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function yesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function beep(freq, dur, type) {
+        if (!soundOn) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        try {
+          if (!audioCtx) audioCtx = new AC();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function sfxGood() {
+        beep(587, 0.12, "sine");
+        setTimeout(() => beep(880, 0.16, "sine"), 80);
+      }
+
+      function sfxBad() {
+        beep(240, 0.18, "triangle");
+      }
+
+      function sfxFlip() {
+        beep(420, 0.06, "sine");
+      }
+
+      function sfxWin() {
+        beep(523, 0.12, "sine");
+        setTimeout(() => beep(659, 0.12, "sine"), 90);
+        setTimeout(() => beep(784, 0.16, "sine"), 180);
+        setTimeout(() => beep(1046, 0.28, "sine"), 280);
+      }
+
+      function getDoneSet() {
+        const t = todayStr();
+        if (localStorage.getItem(K.todayDate) !== t) {
+          return { color: false, memory: false, math: false, proverb: false };
+        }
+        return {
+          color: localStorage.getItem(K.doneColor) === "1",
+          memory: localStorage.getItem(K.doneMemory) === "1",
+          math: localStorage.getItem(K.doneMath) === "1",
+          proverb: localStorage.getItem(K.doneProverb) === "1"
+        };
+      }
+
+      function markDone(kind) {
+        const t = todayStr();
+        if (localStorage.getItem(K.todayDate) !== t) {
+          localStorage.setItem(K.todayDate, t);
+          localStorage.setItem(K.doneColor, "0");
+          localStorage.setItem(K.doneMemory, "0");
+          localStorage.setItem(K.doneMath, "0");
+          localStorage.setItem(K.doneProverb, "0");
+        }
+        if (kind === "color") localStorage.setItem(K.doneColor, "1");
+        if (kind === "memory") localStorage.setItem(K.doneMemory, "1");
+        if (kind === "math") localStorage.setItem(K.doneMath, "1");
+        if (kind === "proverb") localStorage.setItem(K.doneProverb, "1");
+
+        const total = parseInt(localStorage.getItem(K.totalPlays) || "0", 10) + 1;
+        localStorage.setItem(K.totalPlays, String(total));
+
+        const done = getDoneSet();
+        if (done.color && done.memory && done.math && done.proverb) {
+          const last = localStorage.getItem(K.lastDate);
+          if (last !== t) {
+            const cur = parseInt(localStorage.getItem(K.streak) || "0", 10);
+            const next = last === yesterdayStr() ? cur + 1 : 1;
+            localStorage.setItem(K.streak, String(next));
+            localStorage.setItem(K.lastDate, t);
+          }
+        }
+      }
+
+      function renderHome() {
+        const done = getDoneSet();
+        const doneCount = (done.color ? 1 : 0) + (done.memory ? 1 : 0) + (done.math ? 1 : 0) + (done.proverb ? 1 : 0);
+        const streak = parseInt(localStorage.getItem(K.streak) || "0", 10);
+        const plays = parseInt(localStorage.getItem(K.totalPlays) || "0", 10);
+
+        document.getElementById("streakVal").textContent = streak + "일";
+        document.getElementById("todayVal").textContent = doneCount + "/4";
+        document.getElementById("playsVal").textContent = plays + "회";
+
+        const bc = localStorage.getItem(K.bestColor);
+        const bm = localStorage.getItem(K.bestMemory);
+        const bma = localStorage.getItem(K.bestMath);
+        const bp = localStorage.getItem(K.bestProverb);
+        document.getElementById("bestColorText").textContent = bc ? "최고 " + bc + "/8점" : "최고 기록 -";
+        document.getElementById("bestMemoryText").textContent = bm ? "최소 " + bm + "회 시도" : "최고 기록 -";
+        document.getElementById("bestMathText").textContent = bma ? "최고 " + bma + "/6점" : "최고 기록 -";
+        document.getElementById("bestProverbText").textContent = bp ? "최고 " + bp + "/6점" : "최고 기록 -";
+
+        const badgeC = document.getElementById("badgeColor");
+        badgeC.textContent = done.color ? "오늘 완료" : "8문제";
+        badgeC.classList.toggle("done", done.color);
+
+        const badgeM = document.getElementById("badgeMemory");
+        badgeM.textContent = done.memory ? "오늘 완료" : "6쌍";
+        badgeM.classList.toggle("done", done.memory);
+
+        const badgeMa = document.getElementById("badgeMath");
+        badgeMa.textContent = done.math ? "오늘 완료" : "6문제";
+        badgeMa.classList.toggle("done", done.math);
+
+        const badgeP = document.getElementById("badgeProverb");
+        badgeP.textContent = done.proverb ? "오늘 완료" : "6문제";
+        badgeP.classList.toggle("done", done.proverb);
+
+        document.getElementById("soundToggle").textContent = soundOn ? "소리 켬" : "소리 끔";
+      }
+
+      function showScreen(id) {
+        ["homeScreen", "colorScreen", "memoryScreen", "mathScreen", "proverbScreen", "resultScreen"].forEach((s) => {
+          document.getElementById(s).classList.toggle("hidden", s !== id);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      let lastResultSummary = "";
+
+      function showResult(emoji, title, score, msg) {
+        sfxWin();
+        const done = getDoneSet();
+        const doneCount = (done.color ? 1 : 0) + (done.memory ? 1 : 0) + (done.math ? 1 : 0) + (done.proverb ? 1 : 0);
+        const streak = parseInt(localStorage.getItem(K.streak) || "0", 10);
+        lastResultSummary = emoji + " 하루 5분 두뇌 운동 결과!\n" +
+          title + " : " + score + "\n" +
+          "오늘 완료 " + doneCount + "/4 · 연속 출석 " + streak + "일째\n" +
+          "함께 가볍게 두뇌 운동 해 보세요!";
+        document.getElementById("resultEmoji").textContent = emoji;
+        document.getElementById("resultTitle").textContent = title;
+        document.getElementById("resultScore").textContent = score;
+        document.getElementById("resultMsg").textContent = msg;
+        document.getElementById("shareNote").textContent = "";
+        const sb = document.getElementById("shareBox");
+        sb.textContent = lastResultSummary;
+        sb.classList.add("hidden");
+        showScreen("resultScreen");
+      }
+
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const note = document.getElementById("shareNote");
+        const sb = document.getElementById("shareBox");
+        const text = lastResultSummary || "🧠 하루 5분 두뇌 운동! 함께 두뇌 트레이닝 해 보세요.";
+        sb.textContent = text;
+        sb.classList.remove("hidden");
+
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: "하루 5분 두뇌 운동", text: text });
+            note.textContent = "공유 창을 열었어요!";
+            return;
+          }
+        } catch (e) {}
+
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+
+        note.textContent = copied
+          ? "복사됐어요! 카톡에 붙여넣거나 아래 문구를 길게 눌러 복사하세요 👍"
+          : "아래 문구를 길게 눌러 복사해서 카톡에 붙여넣으세요!";
+      });
+
+      /* 1. Stroop Color Game */
+      let colorState = { round: 0, total: 8, score: 0, answer: null, locked: false };
+
+      function startColorGame() {
+        lastGame = "color";
+        colorState = { round: 0, total: 8, score: 0, answer: null, locked: false };
+        showScreen("colorScreen");
+        nextColorRound();
+      }
+
+      function nextColorRound() {
+        colorState.round++;
+        colorState.locked = false;
+        document.getElementById("colorProgress").textContent = colorState.round + " / " + colorState.total;
+        document.getElementById("colorFill").style.width = ((colorState.round / colorState.total) * 100) + "%";
+        document.getElementById("colorFeedback").textContent = "";
+        document.getElementById("colorFeedback").className = "feedback";
+
+        const inkColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const wordPool = COLORS.filter((c) => c.name !== inkColor.name);
+        const wordColor = wordPool[Math.floor(Math.random() * wordPool.length)];
+        colorState.answer = inkColor.name;
+
+        const wordEl = document.getElementById("stroopWord");
+        wordEl.textContent = wordColor.name;
+        wordEl.style.color = inkColor.hex;
+
+        const wrap = document.getElementById("colorChoices");
+        wrap.innerHTML = "";
+        shuffle(COLORS).forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = c.name;
+          btn.addEventListener("click", () => handleColorPick(btn, c.name));
+          wrap.appendChild(btn);
+        });
+      }
+
+      function handleColorPick(btn, picked) {
+        if (colorState.locked) return;
+        colorState.locked = true;
+        const buttons = document.querySelectorAll("#colorChoices .choice-btn");
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === colorState.answer) b.classList.add("correct");
+        });
+
+        const fb = document.getElementById("colorFeedback");
+        if (picked === colorState.answer) {
+          colorState.score++;
+          sfxGood();
+          fb.textContent = "정답이에요! 아주 빨라요 👍";
+          fb.className = "feedback good";
+        } else {
+          btn.classList.add("wrong");
+          sfxBad();
+          fb.textContent = "아쉬워요! 정답은 " + colorState.answer + "이에요";
+          fb.className = "feedback bad";
+        }
+
+        setTimeout(() => {
+          if (colorState.round >= colorState.total) {
+            markDone("color");
+            const prev = parseInt(localStorage.getItem(K.bestColor) || "0", 10);
+            if (colorState.score > prev) localStorage.setItem(K.bestColor, String(colorState.score));
+            const msg = colorState.score >= 7
+              ? "집중력이 최고예요! 오늘 두뇌가 반짝반짝하네요."
+              : colorState.score >= 5
+                ? "잘하셨어요! 글자에 속지 않고 멋지게 맞추셨어요."
+                : "좋은 워밍업이에요! 한 번 더 하면 훨씬 쉬워져요.";
+            showResult("🎨", "색깔 맞추기 완료!", colorState.score + " / " + colorState.total + "점", msg);
+          } else {
+            nextColorRound();
+          }
+        }, 780);
+      }
+
+      /* 2. Memory Pair Game */
+      let memState = { cards: [], first: null, second: null, pairs: 0, tries: 0, lock: false };
+
+      function startMemoryGame() {
+        lastGame = "memory";
+        const deck = shuffle(MEM_EMOJIS.concat(MEM_EMOJIS)).map((emoji, i) => ({
+          id: i, emoji: emoji, matched: false, open: false
+        }));
+        memState = { cards: deck, first: null, second: null, pairs: 0, tries: 0, lock: false };
+        showScreen("memoryScreen");
+        renderMemory();
+      }
+
+      function renderMemory() {
+        document.getElementById("memPairs").textContent = memState.pairs + " / 6쌍";
+        document.getElementById("memTries").textContent = "시도 " + memState.tries + "회";
+        const grid = document.getElementById("memoryGrid");
+        grid.innerHTML = "";
+        memState.cards.forEach((card, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mem-card" + (card.open ? " face-up" : "") + (card.matched ? " matched" : "");
+          btn.textContent = (card.open || card.matched) ? card.emoji : "?";
+          btn.setAttribute("aria-label", (card.open || card.matched) ? card.emoji : "뒤집힌 카드");
+          btn.addEventListener("click", () => handleMemFlip(idx));
+          grid.appendChild(btn);
+        });
+      }
+
+      function handleMemFlip(idx) {
+        if (memState.lock) return;
+        const card = memState.cards[idx];
+        if (card.open || card.matched) return;
+        sfxFlip();
+        card.open = true;
+
+        if (memState.first === null) {
+          memState.first = idx;
+          renderMemory();
+          return;
+        }
+
+        memState.second = idx;
+        memState.tries++;
+        memState.lock = true;
+        renderMemory();
+
+        const c1 = memState.cards[memState.first];
+        const c2 = memState.cards[memState.second];
+
+        if (c1.emoji === c2.emoji) {
+          c1.matched = true;
+          c2.matched = true;
+          memState.pairs++;
+          memState.first = null;
+          memState.second = null;
+          memState.lock = false;
+          sfxGood();
+          document.getElementById("memHint").textContent = "짝을 찾았어요! 👏";
+          renderMemory();
+
+          if (memState.pairs === 6) {
+            setTimeout(() => {
+              markDone("memory");
+              const prev = parseInt(localStorage.getItem(K.bestMemory) || "999", 10);
+              if (memState.tries < prev) localStorage.setItem(K.bestMemory, String(memState.tries));
+              const msg = memState.tries <= 9
+                ? "기억력이 정말 놀라우세요! 거의 한 번에 다 찾으셨어요."
+                : "6쌍을 모두 찾으셨어요! 차분하게 잘 기억하셨어요.";
+              showResult("🃏", "그림 짝 맞추기 완료!", memState.tries + "회 만에 성공", msg);
+            }, 420);
+          }
+        } else {
+          document.getElementById("memHint").textContent = "조금 달라요. 다시 찾아 볼까요?";
+          setTimeout(() => {
+            c1.open = false;
+            c2.open = false;
+            memState.first = null;
+            memState.second = null;
+            memState.lock = false;
+            renderMemory();
+          }, 720);
+        }
+      }
+
+      /* 3. Market Change Math Game */
+      let mathState = { round: 0, total: 6, score: 0, answer: 0, locked: false };
+
+      function startMathGame() {
+        lastGame = "math";
+        mathState = { round: 0, total: 6, score: 0, answer: 0, locked: false };
+        showScreen("mathScreen");
+        nextMathRound();
+      }
+
+      function won(n) {
+        return n.toLocaleString("ko-KR") + "원";
+      }
+
+      function nextMathRound() {
+        mathState.round++;
+        mathState.locked = false;
+        document.getElementById("mathProgress").textContent = mathState.round + " / " + mathState.total;
+        document.getElementById("mathFill").style.width = ((mathState.round / mathState.total) * 100) + "%";
+        document.getElementById("mathFeedback").textContent = "";
+        document.getElementById("mathFeedback").className = "feedback";
+
+        const picked = shuffle(ITEMS).slice(0, 2);
+        const sum = picked[0].price + picked[1].price;
+        const pay = sum <= 5000 ? 5000 : 10000;
+        const ans = pay - sum;
+        mathState.answer = ans;
+
+        const qEl = document.getElementById("mathQuestion");
+        qEl.innerHTML = picked[0].name + " " + won(picked[0].price) + " + " +
+          picked[1].name + " " + won(picked[1].price) + "<br>" +
+          "<span class='pay'>" + won(pay) + "</span>을 내면?";
+
+        const options = new Set([ans]);
+        const deltas = [-1000, -500, 500, 1000, 1500, -1500];
+        shuffle(deltas).forEach((d) => {
+          if (options.size < 4 && ans + d >= 0) options.add(ans + d);
+        });
+        while (options.size < 4) {
+          options.add(ans + (options.size * 500));
+        }
+
+        const wrap = document.getElementById("mathChoices");
+        wrap.innerHTML = "";
+        shuffle(Array.from(options)).forEach((val) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = won(val);
+          btn.addEventListener("click", () => handleMathPick(btn, val));
+          wrap.appendChild(btn);
+        });
+      }
+
+      function handleMathPick(btn, val) {
+        if (mathState.locked) return;
+        mathState.locked = true;
+        const buttons = document.querySelectorAll("#mathChoices .choice-btn");
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === won(mathState.answer)) b.classList.add("correct");
+        });
+
+        const fb = document.getElementById("mathFeedback");
+        if (val === mathState.answer) {
+          mathState.score++;
+          sfxGood();
+          fb.textContent = "정확해요! 계산이 딱 맞았어요 👍";
+          fb.className = "feedback good";
+        } else {
+          btn.classList.add("wrong");
+          sfxBad();
+          fb.textContent = "거스름돈은 " + won(mathState.answer) + "이에요";
+          fb.className = "feedback bad";
+        }
+
+        setTimeout(() => {
+          if (mathState.round >= mathState.total) {
+            markDone("math");
+            const prev = parseInt(localStorage.getItem(K.bestMath) || "0", 10);
+            if (mathState.score > prev) localStorage.setItem(K.bestMath, String(mathState.score));
+            const msg = mathState.score >= 5
+              ? "실전 장보기도 거뜬하시겠어요! 아주 정확하셨어요."
+              : "끝까지 잘 푸셨어요! 하루 한 번씩 하면 금방 빨라져요.";
+            showResult("🛒", "장보기 계산 완료!", mathState.score + " / " + mathState.total + "점", msg);
+          } else {
+            nextMathRound();
+          }
+        }, 820);
+      }
+
+      /* 4. Korean Proverb Quiz */
+      let proverbState = { round: 0, total: 6, score: 0, list: [], current: null, locked: false };
+
+      function startProverbGame() {
+        lastGame = "proverb";
+        proverbState = {
+          round: 0,
+          total: 6,
+          score: 0,
+          list: shuffle(PROVERBS).slice(0, 6),
+          current: null,
+          locked: false
+        };
+        showScreen("proverbScreen");
+        nextProverbRound();
+      }
+
+      function nextProverbRound() {
+        proverbState.current = proverbState.list[proverbState.round];
+        proverbState.round++;
+        proverbState.locked = false;
+
+        document.getElementById("proverbProgress").textContent = proverbState.round + " / " + proverbState.total;
+        document.getElementById("proverbFill").style.width = ((proverbState.round / proverbState.total) * 100) + "%";
+        document.getElementById("proverbFeedback").textContent = "";
+        document.getElementById("proverbFeedback").className = "feedback";
+
+        document.getElementById("proverbQuestion").textContent = proverbState.current.q;
+
+        const wrap = document.getElementById("proverbChoices");
+        wrap.innerHTML = "";
+        shuffle(proverbState.current.opts).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => handleProverbPick(btn, opt));
+          wrap.appendChild(btn);
+        });
+      }
+
+      function handleProverbPick(btn, picked) {
+        if (proverbState.locked) return;
+        proverbState.locked = true;
+        const ans = proverbState.current.a;
+        const buttons = document.querySelectorAll("#proverbChoices .choice-btn");
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.textContent === ans) b.classList.add("correct");
+        });
+
+        const fb = document.getElementById("proverbFeedback");
+        if (picked === ans) {
+          proverbState.score++;
+          sfxGood();
+          fb.textContent = "정답! " + proverbState.current.tip;
+          fb.className = "feedback good";
+        } else {
+          btn.classList.add("wrong");
+          sfxBad();
+          fb.textContent = "정답은 '" + ans + "'이에요 · " + proverbState.current.tip;
+          fb.className = "feedback bad";
+        }
+
+        setTimeout(() => {
+          if (proverbState.round >= proverbState.total) {
+            markDone("proverb");
+            const prev = parseInt(localStorage.getItem(K.bestProverb) || "0", 10);
+            if (proverbState.score > prev) localStorage.setItem(K.bestProverb, String(proverbState.score));
+            const msg = proverbState.score >= 5
+              ? "우리말 감각이 정말 탁월하세요! 속담 박사시네요."
+              : "아주 잘 푸셨어요! 자주 떠올리면 기억력이 더 탄탄해져요.";
+            showResult("💬", "속담·단어 맞추기 완료!", proverbState.score + " / " + proverbState.total + "점", msg);
+          } else {
+            nextProverbRound();
+          }
+        }, 1250);
+      }
+
+      document.getElementById("soundToggle").addEventListener("click", () => {
+        soundOn = !soundOn;
+        localStorage.setItem(K.sound, soundOn ? "1" : "0");
+        renderHome();
+        if (soundOn) beep(660, 0.1, "sine");
+      });
+
+      document.querySelectorAll("[data-start]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const g = btn.getAttribute("data-start");
+          if (g === "color") startColorGame();
+          if (g === "memory") startMemoryGame();
+          if (g === "math") startMathGame();
+          if (g === "proverb") startProverbGame();
+        });
+      });
+
+      document.querySelectorAll("[data-home]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderHome();
+          showScreen("homeScreen");
+        });
+      });
+
+      document.getElementById("memResetBtn").addEventListener("click", startMemoryGame);
+      document.getElementById("replayBtn").addEventListener("click", () => {
+        if (lastGame === "color") startColorGame();
+        else if (lastGame === "memory") startMemoryGame();
+        else if (lastGame === "math") startMathGame();
+        else if (lastGame === "proverb") startProverbGame();
+        else { renderHome(); showScreen("homeScreen"); }
+      });
+
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
